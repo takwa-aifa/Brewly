@@ -30,7 +30,11 @@ public final class PriceCheck {
             }
             long unitPrice = PriceCalculator.unitPrice(
                     product, item.getSizeId(), item.getExtraIds());
-            total += PriceCalculator.lineTotal(unitPrice, item.getQuantity());
+            long lineTotal = PriceCalculator.lineTotal(unitPrice, item.getQuantity());
+            if (item.getLineTotalMillimes() != lineTotal) {
+                return false;
+            }
+            total += lineTotal;
         }
         return total == order.getTotalMillimes();
     }

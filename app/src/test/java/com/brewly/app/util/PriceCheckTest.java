@@ -46,6 +46,7 @@ public class PriceCheckTest {
         item.setExtraIds(Collections.singletonList("vanilla"));
         item.setExtraNames(Collections.singletonList("Vanilla syrup"));
         item.setQuantity(2);
+        item.setLineTotalMillimes(18000);
         order = new Order();
         order.setItems(Collections.singletonList(item));
         order.setTotalMillimes(18000);
@@ -59,6 +60,12 @@ public class PriceCheckTest {
     @Test
     public void wrongTotalIsFound() {
         order.setTotalMillimes(1);
+        assertFalse(PriceCheck.matchesMenu(order, menu));
+    }
+
+    @Test
+    public void wrongLineTotalIsFound() {
+        item.setLineTotalMillimes(1800);
         assertFalse(PriceCheck.matchesMenu(order, menu));
     }
 
@@ -77,6 +84,7 @@ public class PriceCheckTest {
     @Test
     public void largeDrinkAtTheSmallPriceIsFound() {
         item.setSizeId("small");
+        item.setLineTotalMillimes(14000);
         order.setTotalMillimes(14000);
         assertFalse(PriceCheck.matchesMenu(order, menu));
     }
@@ -84,6 +92,7 @@ public class PriceCheckTest {
     @Test
     public void unpaidExtraIsFound() {
         item.setExtraIds(Collections.emptyList());
+        item.setLineTotalMillimes(16000);
         order.setTotalMillimes(16000);
         assertFalse(PriceCheck.matchesMenu(order, menu));
     }
@@ -91,6 +100,7 @@ public class PriceCheckTest {
     @Test
     public void negativeQuantityIsFound() {
         item.setQuantity(-2);
+        item.setLineTotalMillimes(-18000);
         order.setTotalMillimes(-18000);
         assertFalse(PriceCheck.matchesMenu(order, menu));
     }
