@@ -14,6 +14,7 @@ import com.brewly.app.data.model.User;
 import com.brewly.app.databinding.FragmentProfileBinding;
 import com.brewly.app.ui.auth.AuthActivity;
 import com.brewly.app.ui.common.Forms;
+import com.brewly.app.ui.common.Screens;
 import com.brewly.app.ui.common.UiState;
 
 public class ProfileFragment extends Fragment {
@@ -29,6 +30,8 @@ public class ProfileFragment extends Fragment {
         FragmentProfileBinding binding = FragmentProfileBinding.bind(view);
         viewModel = new ViewModelProvider(this).get(ProfileViewModel.class);
 
+        binding.staffOrdersButton.setOnClickListener(button ->
+                Screens.open(this, R.id.action_open_staff_orders));
         binding.signOutButton.setOnClickListener(button -> signOut());
         viewModel.getProfile().observe(getViewLifecycleOwner(), state -> showState(binding, state));
     }
@@ -43,6 +46,8 @@ public class ProfileFragment extends Fragment {
             binding.emailText.setText(user.getEmail());
             binding.roleText.setText(user.hasStaffRole()
                     ? R.string.staff_account : R.string.customer_account);
+            binding.staffOrdersButton.setVisibility(
+                    user.hasStaffRole() ? View.VISIBLE : View.GONE);
         }
     }
 

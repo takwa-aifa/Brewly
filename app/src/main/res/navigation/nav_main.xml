@@ -71,7 +71,19 @@
         android:id="@+id/nav_profile"
         android:name="com.brewly.app.ui.profile.ProfileFragment"
         android:label="@string/tab_profile"
-        tools:layout="@layout/fragment_profile" />
+        tools:layout="@layout/fragment_profile">
+
+        <action
+            android:id="@+id/action_open_staff_orders"
+            app:destination="@id/nav_staff_orders" />
+
+    </fragment>
+
+    <!-- Opened from the profile of a staff account. The tabs are hidden on this screen. -->
+    <fragment
+        android:id="@+id/nav_staff_orders"
+        android:name="com.brewly.app.ui.staff.StaffOrdersFragment"
+        tools:layout="@layout/fragment_staff_orders" />
 
     <!-- Opened from Home and Menu. The tabs are hidden on this screen. -->
     <fragment

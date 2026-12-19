@@ -73,9 +73,7 @@ public class MainActivity extends AppCompatActivity {
         NavController navController = navHost.getNavController();
         NavigationUI.setupWithNavController(binding.bottomNav, navController);
         navController.addOnDestinationChangedListener((controller, destination, arguments) -> {
-            onTabScreen = destination.getId() != R.id.nav_product
-                    && destination.getId() != R.id.nav_checkout
-                    && destination.getId() != R.id.nav_order;
+            onTabScreen = binding.bottomNav.getMenu().findItem(destination.getId()) != null;
             updateLayout();
         });
     }

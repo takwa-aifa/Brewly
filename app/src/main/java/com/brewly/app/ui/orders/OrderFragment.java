@@ -119,7 +119,7 @@ public class OrderFragment extends Fragment {
                 : current ? R.drawable.ic_step_current : R.drawable.ic_step_next);
         row.icon.setImageTintList(ColorStateList.valueOf(requireContext().getColor(color)));
         row.icon.setContentDescription(getString(done ? R.string.step_done
-                : current ? R.string.step_current : R.string.step_next));
+                : current ? R.string.step_current : R.string.not_yet));
         row.nameText.setText(OrderStatusViews.nameOf(step));
         row.nameText.setTextColor(requireContext().getColor(
                 done || current ? R.color.espresso : R.color.mocha));

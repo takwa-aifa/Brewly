@@ -79,6 +79,15 @@
 
         </com.google.android.material.card.MaterialCardView>
 
+        <!-- Only for staff. The security rules also refuse the queue to customers. -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/staff_orders_button"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_l"
+            android:text="@string/staff_orders"
+            android:visibility="gone" />
+
         <com.google.android.material.button.MaterialButton
             android:id="@+id/sign_out_button"
             style="@style/Widget.Brewly.Button.Outlined"

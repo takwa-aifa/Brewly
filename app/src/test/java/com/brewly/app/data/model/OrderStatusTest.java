@@ -2,6 +2,7 @@ package com.brewly.app.data.model;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 
 import org.junit.Test;
@@ -26,6 +27,15 @@ public class OrderStatusTest {
         for (OrderStatus status : OrderStatus.values()) {
             assertEquals(status == OrderStatus.PENDING, status.canBeCancelled());
         }
+    }
+
+    @Test
+    public void staffMoveAnOrderOneStepAtATime() {
+        assertEquals(OrderStatus.PREPARING, OrderStatus.PENDING.next());
+        assertEquals(OrderStatus.READY, OrderStatus.PREPARING.next());
+        assertEquals(OrderStatus.COMPLETED, OrderStatus.READY.next());
+        assertNull(OrderStatus.COMPLETED.next());
+        assertNull(OrderStatus.CANCELLED.next());
     }
 
     @Test

@@ -115,11 +115,27 @@
     <string name="status_cancelled_message">This order was cancelled.</string>
     <string name="step_done">Done</string>
     <string name="step_current">Now</string>
-    <string name="step_next">Not yet</string>
     <string name="order_note">Your note: %1$s</string>
     <string name="cancel_order">Cancel order</string>
     <string name="cancel_order_title">Cancel this order?</string>
     <string name="cancel_order_message">The barista will not prepare it. You cannot undo this.</string>
     <string name="keep_order">Keep order</string>
     <string name="error_order_started">The barista has already started this order, so it can no longer be cancelled.</string>
+
+    <!-- Staff -->
+    <string name="staff_orders">Staff orders</string>
+    <string name="staff_empty_title">No orders to prepare</string>
+    <string name="staff_empty_message">New orders appear here by themselves.</string>
+    <string name="staff_customer">%1$s · %2$s</string>
+    <string name="staff_item_options">%1$s (%2$s)</string>
+    <string name="staff_note">Note: %1$s</string>
+    <string name="staff_check_price">Check price: this order does not match today\'s menu.</string>
+    <string name="staff_start">Start preparing</string>
+    <string name="staff_mark_ready">Mark as ready</string>
+    <string name="staff_mark_collected">Collected and paid</string>
+    <string name="staff_payment_question">Has the customer paid %1$s and collected the order?</string>
+    <string name="staff_paid">Yes, paid</string>
+    <string name="not_yet">Not yet</string>
+    <string name="staff_cancel_message">Order %1$s for %2$s will be cancelled. You cannot undo this.</string>
+    <string name="error_order_changed">This order has just changed. Check its new status.</string>
 </resources>

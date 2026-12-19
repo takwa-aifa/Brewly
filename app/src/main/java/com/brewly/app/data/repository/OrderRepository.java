@@ -23,12 +23,13 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-/** Creates, follows and cancels orders. */
+/** Creates orders, follows them and changes their status. */
 public class OrderRepository {
 
     private static final String PAY_AT_COUNTER = "PAY_AT_COUNTER";
     private static final int MAX_NAME_LENGTH = 60;
     private static final int HISTORY_LENGTH = 50;
+    private static final int QUEUE_LENGTH = 100;
 
     private final FirebaseFirestore database = FirebaseFirestore.getInstance();
 
@@ -78,21 +79,41 @@ public class OrderRepository {
      */
     public Subscription listenToOrders(@NonNull String uid,
                                        @NonNull ResultCallback<List<Order>> callback) {
-        ListenerRegistration registration = database.collection("orders")
+        return listen(database.collection("orders")
                 .whereEqualTo("userId", uid)
                 .orderBy("createdAt", Query.Direction.DESCENDING)
-                .limit(HISTORY_LENGTH)
-                .addSnapshotListener((snapshot, error) -> {
-                    if (error != null || snapshot == null) {
-                        callback.onError(FirebaseErrors.general(error));
-                        return;
-                    }
-                    List<Order> orders = new ArrayList<>();
-                    for (DocumentSnapshot document : snapshot.getDocuments()) {
-                        orders.add(readOrder(document));
-                    }
-                    callback.onSuccess(orders);
-                });
+                .limit(HISTORY_LENGTH), callback);
+    }
+
+    /**
+     * Staff only: sends the orders of all customers that are not finished, oldest first.
+     * Firestore needs an index for this query: status ascending, then createdAt ascending.
+     */
+    public Subscription listenToQueue(@NonNull ResultCallback<List<Order>> callback) {
+        List<String> activeStatuses = new ArrayList<>();
+        for (OrderStatus status : OrderStatus.values()) {
+            if (status.isActive()) {
+                activeStatuses.add(status.name());
+            }
+        }
+        return listen(database.collection("orders")
+                .whereIn("status", activeStatuses)
+                .orderBy("createdAt")
+                .limit(QUEUE_LENGTH), callback);
+    }
+
+    private static Subscription listen(Query query, ResultCallback<List<Order>> callback) {
+        ListenerRegistration registration = query.addSnapshotListener((snapshot, error) -> {
+            if (error != null || snapshot == null) {
+                callback.onError(FirebaseErrors.general(error));
+                return;
+            }
+            List<Order> orders = new ArrayList<>();
+            for (DocumentSnapshot document : snapshot.getDocuments()) {
+                orders.add(readOrder(document));
+            }
+            callback.onSuccess(orders);
+        });
         return registration::remove;
     }
 
@@ -113,18 +134,32 @@ public class OrderRepository {
         return registration::remove;
     }
 
-    /**
-     * Cancels an order that is still waiting. The transaction reads the real status first, so it
-     * cannot cancel an order that the barista has just started.
-     */
+    /** Cancels an order that is still waiting. */
     public void cancelOrder(@NonNull String orderId, @NonNull ResultCallback<String> callback) {
+        changeStatus(orderId, OrderStatus.PENDING, OrderStatus.CANCELLED,
+                R.string.error_order_started, callback);
+    }
+
+    /** Staff only: moves an order to another status. The security rules check the role. */
+    public void moveOrder(@NonNull Order order, @NonNull OrderStatus newStatus,
+                          @NonNull ResultCallback<String> callback) {
+        changeStatus(order.getId(), order.readStatus(), newStatus,
+                R.string.error_order_changed, callback);
+    }
+
+    /**
+     * The transaction reads the real status first. If somebody else has just changed the order,
+     * for example the customer cancelled it, nothing is saved and the user sees a message.
+     */
+    private void changeStatus(String orderId, OrderStatus expected, OrderStatus newStatus,
+                              @StringRes int refusedMessage, ResultCallback<String> callback) {
         DocumentReference order = database.collection("orders").document(orderId);
         database.runTransaction(transaction -> {
             String status = transaction.get(order).getString("status");
-            if (!OrderStatus.fromName(status).canBeCancelled()) {
-                return Outcome.refused(R.string.error_order_started);
+            if (OrderStatus.fromName(status) != expected) {
+                return Outcome.refused(refusedMessage);
             }
-            transaction.update(order, "status", OrderStatus.CANCELLED.name(),
+            transaction.update(order, "status", newStatus.name(),
                     "updatedAt", FieldValue.serverTimestamp());
             return Outcome.accepted(orderId);
         }).addOnSuccessListener(outcome -> sendOutcome(outcome, callback))

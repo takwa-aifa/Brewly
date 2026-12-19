@@ -16,11 +16,13 @@ import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.FirebaseFirestoreException;
 import com.google.firebase.firestore.Source;
 
+import org.junit.After;
 import org.junit.AfterClass;
 import org.junit.BeforeClass;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
@@ -30,7 +32,7 @@ import java.util.concurrent.TimeUnit;
 /**
  * Tries to break the published Firestore rules from a real customer account.
  * Needs an internet connection. Creates one temporary account and deletes it at the end.
- * Its profile document stays in "users", because the rules let nobody delete a profile.
+ * Its profile and its cancelled orders stay, because the rules let nobody delete them.
  */
 @RunWith(AndroidJUnit4.class)
 public class SecurityRulesTest {
@@ -38,6 +40,7 @@ public class SecurityRulesTest {
     private static FirebaseAuth auth;
     private static FirebaseFirestore database;
     private static DocumentReference profile;
+    private DocumentReference order;
 
     @BeforeClass
     public static void createCustomer() throws Exception {
@@ -57,6 +60,17 @@ public class SecurityRulesTest {
         if (auth != null && auth.getCurrentUser() != null) {
             waitFor(auth.getCurrentUser().delete());
             auth.signOut();
+        }
+    }
+
+    /** Test orders must not stay in the staff queue. */
+    @After
+    public void cancelTestOrder() throws Exception {
+        if (order != null) {
+            DocumentSnapshot saved = waitFor(order.get(Source.SERVER));
+            if ("PENDING".equals(saved.getString("status"))) {
+                waitFor(changeStatus("CANCELLED"));
+            }
         }
     }
 
@@ -90,6 +104,52 @@ public class SecurityRulesTest {
     }
 
     @Test
+    public void customerCannotReadTheStaffQueue() throws Exception {
+        assertRefused(database.collection("orders")
+                .whereEqualTo("status", "PENDING").get(Source.SERVER));
+    }
+
+    @Test
+    public void customerCanCancelTheirOrderOnce() throws Exception {
+        placeOrder();
+        waitFor(changeStatus("CANCELLED"));
+        assertRefused(changeStatus("PENDING"));
+    }
+
+    @Test
+    public void customerCannotDoTheWorkOfStaff() throws Exception {
+        placeOrder();
+        assertRefused(changeStatus("PREPARING"));
+        assertRefused(changeStatus("READY"));
+        assertRefused(changeStatus("COMPLETED"));
+    }
+
+    @Test
+    public void customerCannotChangeOrDeleteAnOrder() throws Exception {
+        placeOrder();
+        assertRefused(order.update("totalMillimes", 1,
+                "updatedAt", FieldValue.serverTimestamp()));
+        assertRefused(order.delete());
+    }
+
+    @Test
+    public void customerCannotOrderForSomebodyElse() throws Exception {
+        Map<String, Object> data = newOrder();
+        data.put("userId", "someone-else");
+        assertRefused(database.collection("orders").document().set(data));
+    }
+
+    @Test
+    public void newOrderMustBePendingAndHaveAPrice() throws Exception {
+        Map<String, Object> data = newOrder();
+        data.put("status", "READY");
+        assertRefused(database.collection("orders").document().set(data));
+        data = newOrder();
+        data.put("totalMillimes", 0);
+        assertRefused(database.collection("orders").document().set(data));
+    }
+
+    @Test
     public void customerCannotChangeTheMenu() throws Exception {
         Map<String, Object> product = new HashMap<>();
         product.put("name", "Free coffee");
@@ -102,6 +162,33 @@ public class SecurityRulesTest {
         data.put("email", auth.getCurrentUser().getEmail());
         data.put("role", role);
         data.put("createdAt", FieldValue.serverTimestamp());
+        return data;
+    }
+
+    private void placeOrder() throws Exception {
+        DocumentReference document = database.collection("orders").document();
+        waitFor(document.set(newOrder()));
+        order = document;
+    }
+
+    private Task<Void> changeStatus(String status) {
+        return order.update("status", status, "updatedAt", FieldValue.serverTimestamp());
+    }
+
+    private static Map<String, Object> newOrder() {
+        Map<String, Object> item = new HashMap<>();
+        item.put("name", "Rules test");
+        item.put("quantity", 1);
+        Map<String, Object> data = new HashMap<>();
+        data.put("userId", auth.getCurrentUser().getUid());
+        data.put("customerName", "Rules test");
+        data.put("orderNumber", "TEST");
+        data.put("items", Collections.singletonList(item));
+        data.put("totalMillimes", 1000);
+        data.put("paymentMethod", "PAY_AT_COUNTER");
+        data.put("status", "PENDING");
+        data.put("createdAt", FieldValue.serverTimestamp());
+        data.put("updatedAt", FieldValue.serverTimestamp());
         return data;
     }
 

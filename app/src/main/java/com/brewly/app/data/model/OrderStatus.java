@@ -1,5 +1,7 @@
 package com.brewly.app.data.model;
 
+import androidx.annotation.Nullable;
+
 /** The steps of an order. The names are stored in Firestore, so they must not change. */
 public enum OrderStatus {
     PENDING,
@@ -16,6 +18,21 @@ public enum OrderStatus {
             }
         }
         return PENDING;
+    }
+
+    /** The step that staff can move this order to, or null when the order is finished. */
+    @Nullable
+    public OrderStatus next() {
+        switch (this) {
+            case PENDING:
+                return PREPARING;
+            case PREPARING:
+                return READY;
+            case READY:
+                return COMPLETED;
+            default:
+                return null;
+        }
     }
 
     /** The customer can cancel until the barista starts. The security rules check this too. */
