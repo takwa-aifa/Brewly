@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Spacing: multiples of 8 dp, with 4 dp for small gaps -->
+    <dimen name="space_xs">4dp</dimen>
+    <dimen name="space_s">8dp</dimen>
+    <dimen name="space_m">16dp</dimen>
+    <dimen name="space_l">24dp</dimen>
+    <dimen name="space_xl">32dp</dimen>
+    <dimen name="screen_margin">16dp</dimen>
+
+    <!-- Shapes and sizes -->
+    <dimen name="radius_field">12dp</dimen>
+    <dimen name="radius_card">16dp</dimen>
+    <dimen name="button_height">52dp</dimen>
+</resources>

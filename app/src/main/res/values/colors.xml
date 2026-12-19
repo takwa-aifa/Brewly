@@ -1,5 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="black">#FF000000</color>
-    <color name="white">#FFFFFFFF</color>
+    <!-- Brewly palette. Screens use theme attributes such as ?attr/colorPrimary. -->
+    <color name="espresso">#3B2417</color>
+    <color name="mocha">#6B5344</color>
+    <color name="caramel">#C6843C</color>
+    <color name="caramel_light">#F3DDC0</color>
+    <color name="beige">#E8DCC8</color>
+    <color name="cream">#FBF6EE</color>
+    <color name="white">#FFFFFF</color>
+
+    <!-- Surfaces, from lightest to darkest -->
+    <color name="surface_low">#F7EFE3</color>
+    <color name="surface_mid">#F3EADC</color>
+    <color name="surface_high">#EEE3D2</color>
+
+    <!-- Lines and messages -->
+    <color name="outline">#8A7566</color>
+    <color name="outline_light">#D6C7B2</color>
+    <color name="brick">#A3402F</color>
+    <color name="brick_light">#F6DAD3</color>
+    <color name="brick_dark">#5C1F14</color>
+    <color name="leaf">#4F6B3A</color>
 </resources>

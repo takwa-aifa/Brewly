@@ -1,9 +1,65 @@
-<resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
-    <style name="Base.Theme.Brewly" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
-    </style>
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Version 1 of Brewly uses a light theme only -->
+    <style name="Theme.Brewly" parent="Theme.Material3.Light.NoActionBar">
 
-    <style name="Theme.Brewly" parent="Base.Theme.Brewly" />
+        <!-- Main colours -->
+        <item name="colorPrimary">@color/espresso</item>
+        <item name="colorOnPrimary">@color/cream</item>
+        <item name="colorPrimaryContainer">@color/beige</item>
+        <item name="colorOnPrimaryContainer">@color/espresso</item>
+        <item name="colorPrimaryInverse">@color/caramel</item>
+
+        <item name="colorSecondary">@color/mocha</item>
+        <item name="colorOnSecondary">@color/cream</item>
+        <item name="colorSecondaryContainer">@color/caramel_light</item>
+        <item name="colorOnSecondaryContainer">@color/espresso</item>
+
+        <!-- Caramel always carries espresso text: white is too faint on it -->
+        <item name="colorTertiary">@color/caramel</item>
+        <item name="colorOnTertiary">@color/espresso</item>
+        <item name="colorTertiaryContainer">@color/caramel_light</item>
+        <item name="colorOnTertiaryContainer">@color/espresso</item>
+
+        <item name="colorError">@color/brick</item>
+        <item name="colorOnError">@color/white</item>
+        <item name="colorErrorContainer">@color/brick_light</item>
+        <item name="colorOnErrorContainer">@color/brick_dark</item>
+
+        <!-- Backgrounds and surfaces -->
+        <item name="android:colorBackground">@color/cream</item>
+        <item name="colorOnBackground">@color/espresso</item>
+        <item name="colorSurface">@color/cream</item>
+        <item name="colorOnSurface">@color/espresso</item>
+        <item name="colorSurfaceVariant">@color/beige</item>
+        <item name="colorOnSurfaceVariant">@color/mocha</item>
+        <item name="colorSurfaceInverse">@color/espresso</item>
+        <item name="colorOnSurfaceInverse">@color/cream</item>
+        <item name="colorSurfaceContainerLowest">@color/white</item>
+        <item name="colorSurfaceContainerLow">@color/surface_low</item>
+        <item name="colorSurfaceContainer">@color/surface_mid</item>
+        <item name="colorSurfaceContainerHigh">@color/surface_high</item>
+        <item name="colorSurfaceContainerHighest">@color/beige</item>
+        <item name="colorOutline">@color/outline</item>
+        <item name="colorOutlineVariant">@color/outline_light</item>
+
+        <!-- Typography -->
+        <item name="textAppearanceHeadlineLarge">@style/TextAppearance.Brewly.HeadlineLarge</item>
+        <item name="textAppearanceHeadlineMedium">@style/TextAppearance.Brewly.HeadlineMedium</item>
+        <item name="textAppearanceHeadlineSmall">@style/TextAppearance.Brewly.HeadlineSmall</item>
+        <item name="textAppearanceTitleLarge">@style/TextAppearance.Brewly.TitleLarge</item>
+        <item name="textAppearanceTitleMedium">@style/TextAppearance.Brewly.TitleMedium</item>
+        <item name="textAppearanceTitleSmall">@style/TextAppearance.Brewly.TitleSmall</item>
+        <item name="textAppearanceBodyLarge">@style/TextAppearance.Brewly.BodyLarge</item>
+        <item name="textAppearanceBodyMedium">@style/TextAppearance.Brewly.BodyMedium</item>
+        <item name="textAppearanceBodySmall">@style/TextAppearance.Brewly.BodySmall</item>
+        <item name="textAppearanceLabelLarge">@style/TextAppearance.Brewly.LabelLarge</item>
+        <item name="textAppearanceLabelMedium">@style/TextAppearance.Brewly.LabelMedium</item>
+        <item name="textAppearanceLabelSmall">@style/TextAppearance.Brewly.LabelSmall</item>
+
+        <!-- Default component styles -->
+        <item name="materialButtonStyle">@style/Widget.Brewly.Button</item>
+        <item name="materialCardViewStyle">@style/Widget.Brewly.Card</item>
+        <item name="textInputStyle">@style/Widget.Brewly.TextField</item>
+    </style>
 </resources>

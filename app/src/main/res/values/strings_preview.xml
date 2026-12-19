@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Temporary: text for the theme preview screen. Removed when the real screens arrive. -->
+<resources>
+    <string name="preview_tagline">Good coffee, ready when you are</string>
+    <string name="preview_colours">Colours</string>
+    <string name="preview_categories">Categories</string>
+    <string name="preview_hot">Hot coffee</string>
+    <string name="preview_iced">Iced</string>
+    <string name="preview_pastries">Pastries</string>
+    <string name="preview_product">Cappuccino</string>
+    <string name="preview_description">Espresso with steamed milk and a thick layer of foam.</string>
+    <string name="preview_price">6.500 TND</string>
+    <string name="preview_add">Add to cart</string>
+    <string name="preview_details">View details</string>
+    <string name="preview_email">Email</string>
+</resources>
