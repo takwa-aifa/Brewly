@@ -1,1 +1,10 @@
-/build
+*.iml
+.gradle/
+.idea/
+.DS_Store
+build/
+captures/
+local.properties
+*.jks
+*.keystore
+app/google-services.json
