@@ -37,6 +37,7 @@
     <string name="reset_sent">If this email has an account, a reset link is on its way. Check your spam folder too.</string>
     <string name="back">Back</string>
     <string name="sign_out">Sign out</string>
+    <string name="customer_account">Customer account</string>
     <string name="staff_account">Staff account</string>
 
     <!-- Error messages -->

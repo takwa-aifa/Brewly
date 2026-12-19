@@ -41,7 +41,8 @@ public class ProfileFragment extends Fragment {
         if (user != null) {
             binding.nameText.setText(user.getDisplayName());
             binding.emailText.setText(user.getEmail());
-            binding.staffLabel.setVisibility(user.hasStaffRole() ? View.VISIBLE : View.GONE);
+            binding.roleText.setText(user.hasStaffRole()
+                    ? R.string.staff_account : R.string.customer_account);
         }
     }
 

@@ -67,14 +67,13 @@
                     tools:text="name@example.com" />
 
                 <TextView
-                    android:id="@+id/staff_label"
+                    android:id="@+id/role_text"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/space_s"
-                    android:text="@string/staff_account"
                     android:textAppearance="?attr/textAppearanceLabelLarge"
                     android:textColor="?attr/colorOnSurface"
-                    android:visibility="gone" />
+                    tools:text="Customer account" />
 
             </LinearLayout>
 
