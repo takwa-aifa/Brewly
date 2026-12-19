@@ -2,6 +2,7 @@ package com.brewly.app;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.view.View;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -19,6 +20,9 @@ import com.brewly.app.ui.auth.AuthActivity;
 public class MainActivity extends AppCompatActivity {
 
     private ActivityMainBinding binding;
+    private boolean onTabScreen = true;
+    private boolean keyboardOpen = false;
+    private Insets space = Insets.NONE;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -33,16 +37,18 @@ public class MainActivity extends AppCompatActivity {
         binding = ActivityMainBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
 
-        keepContentBelowStatusBar();
+        watchScreenEdges();
         setUpBottomNavigation();
     }
 
-    /** The bottom navigation already leaves room for the system buttons by itself. */
-    private void keepContentBelowStatusBar() {
+    /** Measures the status bar, the system buttons and the keyboard. */
+    private void watchScreenEdges() {
         ViewCompat.setOnApplyWindowInsetsListener(binding.getRoot(), (view, insets) -> {
-            Insets bars = insets.getInsets(
-                    WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout());
-            binding.navHost.setPadding(bars.left, bars.top, bars.right, 0);
+            space = insets.getInsets(WindowInsetsCompat.Type.systemBars()
+                    | WindowInsetsCompat.Type.displayCutout()
+                    | WindowInsetsCompat.Type.ime());
+            keyboardOpen = insets.isVisible(WindowInsetsCompat.Type.ime());
+            updateLayout();
             return insets;
         });
     }
@@ -56,5 +62,20 @@ public class MainActivity extends AppCompatActivity {
         }
         NavController navController = navHost.getNavController();
         NavigationUI.setupWithNavController(binding.bottomNav, navController);
+        navController.addOnDestinationChangedListener((controller, destination, arguments) -> {
+            onTabScreen = destination.getId() != R.id.nav_product;
+            updateLayout();
+        });
+    }
+
+    /**
+     * Hides the tabs on detail screens and while the keyboard is open. The tabs leave room for
+     * the system buttons by themselves, so the content does it only when they are hidden.
+     */
+    private void updateLayout() {
+        boolean showTabs = onTabScreen && !keyboardOpen;
+        binding.bottomNav.setVisibility(showTabs ? View.VISIBLE : View.GONE);
+        binding.navHost.setPadding(space.left, space.top, space.right,
+                showTabs ? 0 : space.bottom);
     }
 }

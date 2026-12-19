@@ -28,6 +28,13 @@ public class AuthRepository {
         return user == null ? null : user.getUid();
     }
 
+    /** The name to greet the user with. Empty when nobody is signed in. */
+    @NonNull
+    public String getUserName() {
+        FirebaseUser user = auth.getCurrentUser();
+        return user == null ? "" : nameOf(user);
+    }
+
     public void register(@NonNull String name, @NonNull String email, @NonNull String password,
                          @NonNull ResultCallback<Void> callback) {
         auth.createUserWithEmailAndPassword(email, password)

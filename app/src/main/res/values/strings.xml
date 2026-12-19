@@ -10,10 +10,6 @@
     <string name="tab_profile">Profile</string>
 
     <!-- Messages shown while a screen has no content -->
-    <string name="home_empty_title">Your coffee starts here</string>
-    <string name="home_empty_message">Featured drinks and categories will appear on this screen.</string>
-    <string name="menu_empty_title">The menu is brewing</string>
-    <string name="menu_empty_message">Coffees, iced drinks and pastries will appear on this screen.</string>
     <string name="cart_empty_title">Your cart is empty</string>
     <string name="cart_empty_message">Drinks you add will wait for you here.</string>
     <string name="orders_empty_title">No orders yet</string>
@@ -55,4 +51,25 @@
     <string name="error_too_many_attempts">Too many attempts. Wait a few minutes and try again.</string>
     <string name="error_not_allowed">You do not have access to this.</string>
     <string name="error_general">Something went wrong. Try again.</string>
+
+    <!-- Menu -->
+    <string name="home_greeting">Hello, %1$s</string>
+    <string name="home_title">What will you have?</string>
+    <string name="home_featured">Featured</string>
+    <string name="home_categories">Categories</string>
+    <string name="home_empty">The menu is not ready yet. Come back soon.</string>
+    <string name="menu_empty_title">The menu is empty</string>
+    <string name="menu_empty_message">Our drinks and pastries will appear here soon.</string>
+    <string name="menu_no_result">Nothing matches your search</string>
+    <string name="add_starter_menu">Add the starter menu</string>
+    <string name="search_menu">Search the menu</string>
+    <string name="all_categories">All</string>
+    <string name="sold_out">Sold out</string>
+    <string name="product_size">Size</string>
+    <string name="product_extras">Extras</string>
+    <string name="option_with_price">%1$s (+%2$s)</string>
+    <string name="add_for_price">Add · %1$s</string>
+    <string name="quantity_less">One less</string>
+    <string name="quantity_more">One more</string>
+    <string name="cart_next_phase">The cart arrives in the next step</string>
 </resources>

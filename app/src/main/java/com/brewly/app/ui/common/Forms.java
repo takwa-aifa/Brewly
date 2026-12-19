@@ -1,5 +1,7 @@
 package com.brewly.app.ui.common;
 
+import android.text.Editable;
+import android.text.TextWatcher;
 import android.view.View;
 import android.widget.EditText;
 import android.widget.TextView;
@@ -8,6 +10,8 @@ import androidx.annotation.NonNull;
 import androidx.annotation.StringRes;
 
 import com.google.android.material.textfield.TextInputLayout;
+
+import java.util.function.Consumer;
 
 /** Small helpers shared by the screens that contain a form. */
 public final class Forms {
@@ -33,5 +37,23 @@ public final class Forms {
             view.setText(message);
             view.setVisibility(View.VISIBLE);
         }
+    }
+
+    /** Calls the action with the full text each time the user types. */
+    public static void onTextChanged(@NonNull EditText field, @NonNull Consumer<String> action) {
+        field.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence text, int start, int count, int after) {
+            }
+
+            @Override
+            public void onTextChanged(CharSequence text, int start, int before, int count) {
+            }
+
+            @Override
+            public void afterTextChanged(Editable text) {
+                action.accept(text.toString());
+            }
+        });
     }
 }

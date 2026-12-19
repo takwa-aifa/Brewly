@@ -35,4 +35,16 @@
         android:label="@string/tab_profile"
         tools:layout="@layout/fragment_profile" />
 
+    <!-- Opened from Home and Menu. The tabs are hidden on this screen. -->
+    <fragment
+        android:id="@+id/nav_product"
+        android:name="com.brewly.app.ui.product.ProductFragment"
+        tools:layout="@layout/fragment_product">
+
+        <argument
+            android:name="productId"
+            app:argType="string" />
+
+    </fragment>
+
 </navigation>
