@@ -1,3 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Brewly</string>
+
+    <!-- Bottom navigation -->
+    <string name="tab_home">Home</string>
+    <string name="tab_menu">Menu</string>
+    <string name="tab_cart">Cart</string>
+    <string name="tab_orders">Orders</string>
+    <string name="tab_profile">Profile</string>
+
+    <!-- Messages shown while a screen has no content -->
+    <string name="home_empty_title">Your coffee starts here</string>
+    <string name="home_empty_message">Featured drinks and categories will appear on this screen.</string>
+    <string name="menu_empty_title">The menu is brewing</string>
+    <string name="menu_empty_message">Coffees, iced drinks and pastries will appear on this screen.</string>
+    <string name="cart_empty_title">Your cart is empty</string>
+    <string name="cart_empty_message">Drinks you add will wait for you here.</string>
+    <string name="orders_empty_title">No orders yet</string>
+    <string name="orders_empty_message">You will follow your orders here, from the counter to your cup.</string>
+    <string name="profile_empty_title">Your profile</string>
+    <string name="profile_empty_message">Your account details and favourites will appear on this screen.</string>
 </resources>
