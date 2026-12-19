@@ -5,16 +5,20 @@ import android.os.Bundle;
 import android.view.View;
 
 import androidx.activity.EdgeToEdge;
+import androidx.annotation.IdRes;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.NavController;
 import androidx.navigation.fragment.NavHostFragment;
 import androidx.navigation.ui.NavigationUI;
 
 import com.brewly.app.databinding.ActivityMainBinding;
 import com.brewly.app.ui.auth.AuthActivity;
+import com.brewly.app.ui.cart.CartViewModel;
+import com.google.android.material.badge.BadgeDrawable;
 
 /** Holds the bottom navigation and the fragment of the selected tab. */
 public class MainActivity extends AppCompatActivity {
@@ -39,6 +43,12 @@ public class MainActivity extends AppCompatActivity {
 
         watchScreenEdges();
         setUpBottomNavigation();
+        showCartBadge();
+    }
+
+    /** Switches tab as if the user had tapped it. */
+    public void openTab(@IdRes int tabId) {
+        binding.bottomNav.setSelectedItemId(tabId);
     }
 
     /** Measures the status bar, the system buttons and the keyboard. */
@@ -63,8 +73,23 @@ public class MainActivity extends AppCompatActivity {
         NavController navController = navHost.getNavController();
         NavigationUI.setupWithNavController(binding.bottomNav, navController);
         navController.addOnDestinationChangedListener((controller, destination, arguments) -> {
-            onTabScreen = destination.getId() != R.id.nav_product;
+            onTabScreen = destination.getId() != R.id.nav_product
+                    && destination.getId() != R.id.nav_checkout
+                    && destination.getId() != R.id.nav_order;
             updateLayout();
+        });
+    }
+
+    /** Shows the number of items on the Cart tab. */
+    private void showCartBadge() {
+        CartViewModel cart = new ViewModelProvider(this).get(CartViewModel.class);
+        cart.getCart().observe(this, state -> {
+            int count = state.getData() == null ? 0 : state.getData().itemCount;
+            BadgeDrawable badge = binding.bottomNav.getOrCreateBadge(R.id.nav_cart);
+            badge.setVisible(count > 0);
+            if (count > 0) {
+                badge.setNumber(count);
+            }
         });
     }
 

@@ -9,6 +9,7 @@ import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 
 import com.brewly.app.BrewlyApp;
+import com.brewly.app.MainActivity;
 import com.brewly.app.R;
 import com.brewly.app.data.model.CoffeeMenu;
 import com.brewly.app.data.model.Product;
@@ -18,7 +19,6 @@ import com.brewly.app.ui.common.UiState;
 import com.brewly.app.ui.menu.MenuViewModel;
 import com.brewly.app.ui.menu.ProductAdapter;
 import com.brewly.app.ui.product.ProductFragment;
-import com.google.android.material.bottomnavigation.BottomNavigationView;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -77,7 +77,6 @@ public class HomeFragment extends Fragment {
     /** Selects the category, then switches to the Menu tab. */
     private void openCategory(String categoryId) {
         viewModel.selectCategory(categoryId);
-        BottomNavigationView tabs = requireActivity().findViewById(R.id.bottom_nav);
-        tabs.setSelectedItemId(R.id.nav_menu);
+        ((MainActivity) requireActivity()).openTab(R.id.nav_menu);
     }
 }

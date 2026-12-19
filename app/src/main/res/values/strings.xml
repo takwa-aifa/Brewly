@@ -71,5 +71,54 @@
     <string name="add_for_price">Add · %1$s</string>
     <string name="quantity_less">One less</string>
     <string name="quantity_more">One more</string>
-    <string name="cart_next_phase">The cart arrives in the next step</string>
+
+    <!-- Cart and checkout -->
+    <string name="cart_added">Added to your cart</string>
+    <string name="cart_max_quantity">You can order up to 10 of the same item</string>
+    <string name="cart_full">Your cart is full (20 different items)</string>
+    <string name="cart_loading">Your cart is still loading. Try again.</string>
+    <string name="cart_removed">%1$s removed</string>
+    <string name="cart_remove">Remove from cart</string>
+    <string name="cart_sold_out">Remove the sold-out items to continue.</string>
+    <string name="undo">Undo</string>
+    <string name="view_cart">View cart</string>
+    <string name="see_menu">See the menu</string>
+    <string name="total">Total</string>
+    <string name="checkout">Checkout</string>
+    <string name="checkout_title">Check your order</string>
+    <string name="checkout_line">%1$d × %2$s</string>
+    <string name="checkout_note">Note for the barista (optional)</string>
+    <string name="pay_title">Pay at the counter</string>
+    <string name="pay_message">You pay when you collect your order.</string>
+    <string name="place_order">Place order</string>
+    <string name="order_received">Order received</string>
+    <string name="order_number_label">Your order number</string>
+    <string name="order_received_message">Show this number at the counter. You pay when you collect your order.</string>
+    <string name="done">Done</string>
+    <string name="error_item_sold_out">An item in your cart has just sold out. Go back and check your cart.</string>
+    <string name="error_prices_changed">A price has just changed. Check the new total and try again.</string>
+
+    <!-- Orders -->
+    <string name="track_order">Track my order</string>
+    <string name="order_title">Order %1$s</string>
+    <string name="try_again">Try again</string>
+    <string name="status_pending">Received</string>
+    <string name="status_preparing">Being prepared</string>
+    <string name="status_ready">Ready to collect</string>
+    <string name="status_completed">Collected</string>
+    <string name="status_cancelled">Cancelled</string>
+    <string name="status_pending_message">We have your order. The barista will start soon.</string>
+    <string name="status_preparing_message">The barista is preparing your order.</string>
+    <string name="status_ready_message">Your order is ready. Show your number at the counter.</string>
+    <string name="status_completed_message">You have collected this order. Enjoy!</string>
+    <string name="status_cancelled_message">This order was cancelled.</string>
+    <string name="step_done">Done</string>
+    <string name="step_current">Now</string>
+    <string name="step_next">Not yet</string>
+    <string name="order_note">Your note: %1$s</string>
+    <string name="cancel_order">Cancel order</string>
+    <string name="cancel_order_title">Cancel this order?</string>
+    <string name="cancel_order_message">The barista will not prepare it. You cannot undo this.</string>
+    <string name="keep_order">Keep order</string>
+    <string name="error_order_started">The barista has already started this order, so it can no longer be cancelled.</string>
 </resources>

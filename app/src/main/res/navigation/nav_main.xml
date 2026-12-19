@@ -21,13 +21,51 @@
         android:id="@+id/nav_cart"
         android:name="com.brewly.app.ui.cart.CartFragment"
         android:label="@string/tab_cart"
-        tools:layout="@layout/fragment_cart" />
+        tools:layout="@layout/fragment_cart">
+
+        <action
+            android:id="@+id/action_open_checkout"
+            app:destination="@id/nav_checkout" />
+
+    </fragment>
+
+    <fragment
+        android:id="@+id/nav_checkout"
+        android:name="com.brewly.app.ui.cart.CheckoutFragment"
+        tools:layout="@layout/fragment_checkout">
+
+        <!-- Closes Checkout too, so Back returns to the cart -->
+        <action
+            android:id="@+id/action_track_order"
+            app:destination="@id/nav_order"
+            app:popUpTo="@id/nav_checkout"
+            app:popUpToInclusive="true" />
+
+    </fragment>
 
     <fragment
         android:id="@+id/nav_orders"
         android:name="com.brewly.app.ui.orders.OrdersFragment"
         android:label="@string/tab_orders"
-        tools:layout="@layout/fragment_orders" />
+        tools:layout="@layout/fragment_orders">
+
+        <action
+            android:id="@+id/action_open_order"
+            app:destination="@id/nav_order" />
+
+    </fragment>
+
+    <!-- Opened from Orders and Checkout. The tabs are hidden on this screen. -->
+    <fragment
+        android:id="@+id/nav_order"
+        android:name="com.brewly.app.ui.orders.OrderFragment"
+        tools:layout="@layout/fragment_order">
+
+        <argument
+            android:name="orderId"
+            app:argType="string" />
+
+    </fragment>
 
     <fragment
         android:id="@+id/nav_profile"

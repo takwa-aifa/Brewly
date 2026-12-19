@@ -12,6 +12,7 @@ import androidx.navigation.fragment.NavHostFragment;
 import com.brewly.app.R;
 import com.brewly.app.databinding.FragmentRegisterBinding;
 import com.brewly.app.ui.common.Forms;
+import com.brewly.app.ui.common.Screens;
 import com.brewly.app.ui.common.UiState;
 
 public class RegisterFragment extends Fragment {
@@ -35,7 +36,7 @@ public class RegisterFragment extends Fragment {
             return true;
         });
         binding.loginButton.setOnClickListener(button ->
-                NavHostFragment.findNavController(this).navigate(R.id.action_open_login));
+                Screens.open(this, R.id.action_open_login));
 
         viewModel.getErrors().observe(getViewLifecycleOwner(), errors -> showErrors(binding, errors));
         viewModel.getState().observe(getViewLifecycleOwner(), state -> showState(binding, state));

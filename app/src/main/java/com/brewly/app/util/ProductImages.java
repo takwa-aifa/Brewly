@@ -23,7 +23,12 @@ public final class ProductImages {
     }
 
     public static void show(@NonNull ImageView view, @NonNull Product product) {
-        Integer photo = PHOTOS.get(product.getImageKey());
+        show(view, product.getImageKey(), product.getCategoryId());
+    }
+
+    public static void show(@NonNull ImageView view, @NonNull String imageKey,
+                            @NonNull String categoryId) {
+        Integer photo = PHOTOS.get(imageKey);
         if (photo != null) {
             view.setImageTintList(null);
             Glide.with(view).load(photo).centerCrop().into(view);
@@ -32,7 +37,7 @@ public final class ProductImages {
             view.setScaleType(ImageView.ScaleType.CENTER);
             view.setImageTintList(ColorStateList.valueOf(
                     view.getContext().getColor(R.color.espresso)));
-            view.setImageResource(categoryIcon(product.getCategoryId()));
+            view.setImageResource(categoryIcon(categoryId));
         }
     }
 

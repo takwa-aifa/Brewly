@@ -10,6 +10,7 @@ import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.NavController;
 import androidx.navigation.fragment.NavHostFragment;
 
+import com.brewly.app.MainActivity;
 import com.brewly.app.R;
 import com.brewly.app.data.model.CoffeeMenu;
 import com.brewly.app.data.model.Product;
@@ -18,6 +19,7 @@ import com.brewly.app.data.model.ProductSize;
 import com.brewly.app.databinding.FragmentProductBinding;
 import com.brewly.app.databinding.ItemChipBinding;
 import com.brewly.app.databinding.ItemExtraBinding;
+import com.brewly.app.ui.cart.CartViewModel;
 import com.brewly.app.ui.common.UiState;
 import com.brewly.app.ui.menu.MenuViewModel;
 import com.brewly.app.util.MoneyFormatter;
@@ -61,15 +63,33 @@ public class ProductFragment extends Fragment {
                 NavHostFragment.findNavController(this).popBackStack());
         binding.minusButton.setOnClickListener(button -> viewModel.decrease());
         binding.plusButton.setOnClickListener(button -> viewModel.increase());
-        // Temporary: the cart is added in Phase 4
-        binding.addButton.setOnClickListener(button ->
-                Snackbar.make(view, R.string.cart_next_phase, Snackbar.LENGTH_SHORT)
-                        .setAnchorView(binding.bottomBar)
-                        .show());
+        binding.addButton.setOnClickListener(button -> addToCart(binding));
 
         menuViewModel.getMenu().observe(getViewLifecycleOwner(), this::findProduct);
         viewModel.getSelection().observe(getViewLifecycleOwner(),
                 selection -> showSelection(binding, selection));
+    }
+
+    private void addToCart(FragmentProductBinding binding) {
+        Selection selection = viewModel.getSelection().getValue();
+        if (selection == null) {
+            return;
+        }
+        CartViewModel cart = new ViewModelProvider(requireActivity()).get(CartViewModel.class);
+        MainActivity activity = (MainActivity) requireActivity();
+        int message = cart.add(selection);
+        Snackbar.make(binding.getRoot(), message, Snackbar.LENGTH_LONG)
+                .setAnchorView(binding.bottomBar)
+                .setAction(R.string.view_cart, button -> openCart(activity))
+                .show();
+    }
+
+    /** Also works when the customer has already left this screen. */
+    private void openCart(MainActivity activity) {
+        if (isAdded()) {
+            NavHostFragment.findNavController(this).popBackStack();
+        }
+        activity.openTab(R.id.nav_cart);
     }
 
     private void findProduct(UiState<CoffeeMenu> state) {
