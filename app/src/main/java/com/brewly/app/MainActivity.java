@@ -1,5 +1,6 @@
 package com.brewly.app;
 
+import android.content.Intent;
 import android.os.Bundle;
 
 import androidx.activity.EdgeToEdge;
@@ -12,6 +13,7 @@ import androidx.navigation.fragment.NavHostFragment;
 import androidx.navigation.ui.NavigationUI;
 
 import com.brewly.app.databinding.ActivityMainBinding;
+import com.brewly.app.ui.auth.AuthActivity;
 
 /** Holds the bottom navigation and the fragment of the selected tab. */
 public class MainActivity extends AppCompatActivity {
@@ -21,6 +23,12 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        if (!BrewlyApp.container(this).getAuthRepository().isSignedIn()) {
+            startActivity(new Intent(this, AuthActivity.class));
+            finish();
+            return;
+        }
+
         EdgeToEdge.enable(this);
         binding = ActivityMainBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());

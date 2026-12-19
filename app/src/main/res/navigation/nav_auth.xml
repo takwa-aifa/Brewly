@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_auth"
+    app:startDestination="@id/nav_welcome">
+
+    <fragment
+        android:id="@+id/nav_welcome"
+        android:name="com.brewly.app.ui.auth.WelcomeFragment"
+        tools:layout="@layout/fragment_welcome">
+
+        <action
+            android:id="@+id/action_open_login"
+            app:destination="@id/nav_login" />
+
+        <action
+            android:id="@+id/action_open_register"
+            app:destination="@id/nav_register" />
+
+    </fragment>
+
+    <fragment
+        android:id="@+id/nav_login"
+        android:name="com.brewly.app.ui.auth.LoginFragment"
+        tools:layout="@layout/fragment_login">
+
+        <action
+            android:id="@+id/action_open_reset"
+            app:destination="@id/nav_reset_password" />
+
+        <action
+            android:id="@+id/action_open_register"
+            app:destination="@id/nav_register"
+            app:popUpTo="@id/nav_welcome" />
+
+    </fragment>
+
+    <fragment
+        android:id="@+id/nav_register"
+        android:name="com.brewly.app.ui.auth.RegisterFragment"
+        tools:layout="@layout/fragment_register">
+
+        <action
+            android:id="@+id/action_open_login"
+            app:destination="@id/nav_login"
+            app:popUpTo="@id/nav_welcome" />
+
+    </fragment>
+
+    <fragment
+        android:id="@+id/nav_reset_password"
+        android:name="com.brewly.app.ui.auth.ResetPasswordFragment"
+        tools:layout="@layout/fragment_reset_password" />
+
+</navigation>

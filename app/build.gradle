@@ -7,9 +7,6 @@ android {
     namespace = 'com.brewly.app'
     compileSdk = 37
 
-    // Brewly is Java only
-    enableKotlin = false
-
     defaultConfig {
         applicationId = 'com.brewly.app'
         minSdk = 24

@@ -62,4 +62,11 @@
         <item name="materialCardViewStyle">@style/Widget.Brewly.Card</item>
         <item name="textInputStyle">@style/Widget.Brewly.TextField</item>
     </style>
+
+    <!-- Launch screen, replaced by Theme.Brewly as soon as the app is ready -->
+    <style name="Theme.Brewly.Launch" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/espresso</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>
+        <item name="postSplashScreenTheme">@style/Theme.Brewly</item>
+    </style>
 </resources>

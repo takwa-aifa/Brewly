@@ -18,6 +18,41 @@
     <string name="cart_empty_message">Drinks you add will wait for you here.</string>
     <string name="orders_empty_title">No orders yet</string>
     <string name="orders_empty_message">You will follow your orders here, from the counter to your cup.</string>
-    <string name="profile_empty_title">Your profile</string>
-    <string name="profile_empty_message">Your account details and favourites will appear on this screen.</string>
+
+    <!-- Accounts -->
+    <string name="welcome_tagline">Good coffee, ready when you are</string>
+    <string name="log_in">Log in</string>
+    <string name="create_account">Create account</string>
+    <string name="login_title">Welcome back</string>
+    <string name="login_subtitle">Log in to order your next coffee.</string>
+    <string name="register_title">Create your account</string>
+    <string name="register_subtitle">It takes less than a minute.</string>
+    <string name="reset_title">Reset your password</string>
+    <string name="reset_subtitle">Enter your email and we will send you a link to choose a new password.</string>
+    <string name="field_name">Name</string>
+    <string name="field_email">Email</string>
+    <string name="field_password">Password</string>
+    <string name="field_password_new">Password (8 characters or more)</string>
+    <string name="field_password_confirm">Repeat your password</string>
+    <string name="forgot_password">Forgot your password?</string>
+    <string name="no_account">New here? Create an account</string>
+    <string name="have_account">Already have an account? Log in</string>
+    <string name="send_reset">Send reset link</string>
+    <string name="reset_sent">If this email has an account, a reset link is on its way. Check your spam folder too.</string>
+    <string name="back">Back</string>
+    <string name="sign_out">Sign out</string>
+    <string name="staff_account">Staff account</string>
+
+    <!-- Error messages -->
+    <string name="error_name">Enter your name (60 characters at most)</string>
+    <string name="error_email_invalid">Enter a valid email address</string>
+    <string name="error_password_required">Enter your password</string>
+    <string name="error_password_short">Use at least 8 characters</string>
+    <string name="error_password_mismatch">The passwords are different</string>
+    <string name="error_email_used">This email already has an account. Log in instead.</string>
+    <string name="error_wrong_login">Incorrect email or password</string>
+    <string name="error_no_connection">No connection. Check your internet and try again.</string>
+    <string name="error_too_many_attempts">Too many attempts. Wait a few minutes and try again.</string>
+    <string name="error_not_allowed">You do not have access to this.</string>
+    <string name="error_general">Something went wrong. Try again.</string>
 </resources>
