@@ -48,6 +48,17 @@ public class UserRepository {
                 .addOnFailureListener(error -> callback.onError(FirebaseErrors.general(error)));
     }
 
+    /** Changes the two fields that the security rules let a user edit. */
+    public void updateProfile(@NonNull String uid, @NonNull String name, @NonNull String phone,
+                              @NonNull ResultCallback<Void> callback) {
+        Map<String, Object> changes = new HashMap<>();
+        changes.put("displayName", name);
+        changes.put("phone", phone.isEmpty() ? FieldValue.delete() : phone);
+        database.collection(USERS).document(uid).update(changes)
+                .addOnSuccessListener(nothing -> callback.onSuccess(null))
+                .addOnFailureListener(error -> callback.onError(FirebaseErrors.general(error)));
+    }
+
     /** Sends the profile now and again after every change. Sends null if it does not exist. */
     public Subscription listenToProfile(@NonNull String uid, @NonNull ResultCallback<User> callback) {
         ListenerRegistration registration = database.collection(USERS).document(uid)

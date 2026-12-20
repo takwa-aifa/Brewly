@@ -65,9 +65,22 @@ public class ProductFragment extends Fragment {
         binding.plusButton.setOnClickListener(button -> viewModel.increase());
         binding.addButton.setOnClickListener(button -> addToCart(binding));
 
+        String productId = requireArguments().getString(PRODUCT_ID, "");
+        binding.favoriteButton.setOnClickListener(button ->
+                menuViewModel.toggleFavorite(productId));
+        menuViewModel.getFavoriteIds().observe(getViewLifecycleOwner(), ids ->
+                showFavorite(binding, menuViewModel.isFavorite(productId)));
+
         menuViewModel.getMenu().observe(getViewLifecycleOwner(), this::findProduct);
         viewModel.getSelection().observe(getViewLifecycleOwner(),
                 selection -> showSelection(binding, selection));
+    }
+
+    private void showFavorite(FragmentProductBinding binding, boolean favorite) {
+        binding.favoriteButton.setIconResource(
+                favorite ? R.drawable.ic_favorite : R.drawable.ic_favorite_border);
+        binding.favoriteButton.setContentDescription(getString(
+                favorite ? R.string.favorite_remove : R.string.favorite_add));
     }
 
     private void addToCart(FragmentProductBinding binding) {

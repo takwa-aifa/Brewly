@@ -32,6 +32,8 @@ public class ProfileFragment extends Fragment {
 
         binding.staffOrdersButton.setOnClickListener(button ->
                 Screens.open(this, R.id.action_open_staff_orders));
+        binding.editButton.setOnClickListener(button ->
+                Screens.open(this, R.id.action_edit_profile));
         binding.signOutButton.setOnClickListener(button -> signOut());
         viewModel.getProfile().observe(getViewLifecycleOwner(), state -> showState(binding, state));
     }
@@ -40,10 +42,14 @@ public class ProfileFragment extends Fragment {
         User user = state.getData();
         binding.progress.setVisibility(state.isLoading() ? View.VISIBLE : View.GONE);
         binding.profileCard.setVisibility(user != null ? View.VISIBLE : View.GONE);
+        binding.editButton.setVisibility(user != null ? View.VISIBLE : View.GONE);
         Forms.showMessage(binding.errorMessage, state.isError() ? state.getErrorMessage() : 0);
         if (user != null) {
             binding.nameText.setText(user.getDisplayName());
             binding.emailText.setText(user.getEmail());
+            boolean hasPhone = user.getPhone() != null && !user.getPhone().isEmpty();
+            binding.phoneText.setText(hasPhone ? user.getPhone() : "");
+            binding.phoneText.setVisibility(hasPhone ? View.VISIBLE : View.GONE);
             binding.roleText.setText(user.hasStaffRole()
                     ? R.string.staff_account : R.string.customer_account);
             binding.staffOrdersButton.setVisibility(

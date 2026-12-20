@@ -94,6 +94,13 @@ public class SecurityRulesTest {
     }
 
     @Test
+    public void customerCannotSeeAnotherCartOrFavorites() throws Exception {
+        DocumentReference other = database.collection("users").document("someone-else");
+        assertRefused(other.collection("cart").get(Source.SERVER));
+        assertRefused(other.collection("favorites").get(Source.SERVER));
+    }
+
+    @Test
     public void customerCannotListAllProfiles() throws Exception {
         assertRefused(database.collection("users").get(Source.SERVER));
     }

@@ -123,6 +123,8 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/space_l"
+            android:paddingStart="@dimen/space_l"
+            android:paddingEnd="@dimen/space_l"
             android:text="@string/menu_no_result"
             android:textAppearance="?attr/textAppearanceBodyLarge"
             android:textColor="?attr/colorOnSurfaceVariant"

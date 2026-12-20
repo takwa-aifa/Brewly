@@ -30,6 +30,16 @@ public class ValidatorsTest {
     }
 
     @Test
+    public void phoneIsOptionalButMustLookReal() {
+        assertTrue(Validators.isValidPhone(""));
+        assertTrue(Validators.isValidPhone("+216 20 123 456"));
+        assertTrue(Validators.isValidPhone("20123456"));
+        assertFalse(Validators.isValidPhone("123"));
+        assertFalse(Validators.isValidPhone("call me"));
+        assertFalse(Validators.isValidPhone("+216 20 123 456 789 012"));
+    }
+
+    @Test
     public void nameNeedsOneToSixtyCharacters() {
         assertFalse(Validators.isValidName(""));
         assertTrue(Validators.isValidName("T"));

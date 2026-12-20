@@ -138,4 +138,16 @@
     <string name="not_yet">Not yet</string>
     <string name="staff_cancel_message">Order %1$s for %2$s will be cancelled. You cannot undo this.</string>
     <string name="error_order_changed">This order has just changed. Check its new status.</string>
+
+    <!-- Favourites -->
+    <string name="favorites">Favourites</string>
+    <string name="favorites_empty">No favourites yet. Open a product and tap its heart.</string>
+    <string name="favorite_add">Add to favourites</string>
+    <string name="favorite_remove">Remove from favourites</string>
+
+    <!-- Edit profile -->
+    <string name="edit_profile">Edit profile</string>
+    <string name="field_phone">Phone (optional)</string>
+    <string name="save_changes">Save changes</string>
+    <string name="error_phone">Use 7 to 19 digits, for example +216 20 123 456</string>
 </resources>

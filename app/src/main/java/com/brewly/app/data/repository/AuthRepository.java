@@ -44,12 +44,29 @@ public class AuthRepository {
     }
 
     private void saveName(FirebaseUser user, String name, ResultCallback<Void> callback) {
-        UserProfileChangeRequest change = new UserProfileChangeRequest.Builder()
-                .setDisplayName(name)
-                .build();
         // The account exists even if saving the name fails, so continue either way
-        user.updateProfile(change)
+        user.updateProfile(newName(name))
                 .addOnCompleteListener(task -> openAccount(user, name, callback));
+    }
+
+    /**
+     * Saves the new name in the account and in the profile. The account comes first because,
+     * unlike Firestore, it reports a missing connection instead of waiting for it.
+     */
+    public void updateProfile(@NonNull String name, @NonNull String phone,
+                              @NonNull ResultCallback<Void> callback) {
+        FirebaseUser user = auth.getCurrentUser();
+        if (user == null) {
+            return;
+        }
+        user.updateProfile(newName(name))
+                .addOnSuccessListener(nothing ->
+                        users.updateProfile(user.getUid(), name, phone, callback))
+                .addOnFailureListener(error -> callback.onError(FirebaseErrors.general(error)));
+    }
+
+    private static UserProfileChangeRequest newName(String name) {
+        return new UserProfileChangeRequest.Builder().setDisplayName(name).build();
     }
 
     public void signIn(@NonNull String email, @NonNull String password,

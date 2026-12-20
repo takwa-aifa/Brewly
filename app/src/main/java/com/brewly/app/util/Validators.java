@@ -11,6 +11,8 @@ public final class Validators {
     private static final Pattern EMAIL =
             Pattern.compile("[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\\.[A-Za-z0-9-]+)*\\.[A-Za-z]{2,}");
 
+    private static final Pattern PHONE = Pattern.compile("\\+?[0-9][0-9 ]{6,18}");
+
     private Validators() {
     }
 
@@ -20,6 +22,11 @@ public final class Validators {
 
     public static boolean isValidEmail(String email) {
         return EMAIL.matcher(email).matches();
+    }
+
+    /** The phone number is optional, so an empty one is correct. */
+    public static boolean isValidPhone(String phone) {
+        return phone.isEmpty() || PHONE.matcher(phone).matches();
     }
 
     public static boolean isValidPassword(String password) {

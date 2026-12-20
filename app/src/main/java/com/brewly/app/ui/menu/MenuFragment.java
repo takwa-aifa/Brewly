@@ -63,6 +63,7 @@ public class MenuFragment extends Fragment {
     private void showChips(FragmentMenuBinding binding, CoffeeMenu menu) {
         binding.categoryChips.removeAllViews();
         addChip(binding, MenuFilter.ALL, getString(R.string.all_categories));
+        addChip(binding, MenuFilter.FAVORITES, getString(R.string.favorites));
         for (Category category : menu.getCategories()) {
             addChip(binding, category.getId(), category.getName());
         }
@@ -102,6 +103,10 @@ public class MenuFragment extends Fragment {
         boolean nothingFound = menu != null && !menu.isEmpty()
                 && viewModel.getVisibleProducts().getValue() != null
                 && viewModel.getVisibleProducts().getValue().isEmpty();
+        boolean noFavorites = MenuFilter.FAVORITES.equals(viewModel.getCategory().getValue())
+                && Forms.textOf(binding.searchField).trim().isEmpty();
+        binding.noResultText.setText(
+                noFavorites ? R.string.favorites_empty : R.string.menu_no_result);
         binding.noResultText.setVisibility(nothingFound ? View.VISIBLE : View.GONE);
     }
 }
