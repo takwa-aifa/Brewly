@@ -1,0 +1,40 @@
+﻿BREWLY - Application de commande pour un coffee shop
+Takwa Aifa
+
+CONTENU DU DOSSIER
+
+  Rapport-Brewly.pdf   Le rapport du projet
+  Brewly-1.0.apk       L'application, prête à installer
+  Brewly               Le code source (projet Android Studio)
+
+
+TESTER L'APPLICATION
+
+  1. Copier Brewly-1.0.apk sur un téléphone Android (7.0 ou plus récent).
+  2. Ouvrir le fichier sur le téléphone et accepter l'installation.
+  3. Se connecter avec le compte client ci-dessous, ou créer un compte.
+  4. Passer une commande, puis toucher "Track my order".
+  5. Sur un deuxième appareil (ou après s'être déconnecté), se connecter avec
+     le compte du personnel et ouvrir Profile > Staff orders pour faire
+     avancer la commande.
+
+  Une connexion Internet est nécessaire.
+
+
+COMPTES DE TEST
+
+  Client
+    E-mail :
+    Mot de passe :
+
+  Personnel
+    E-mail :
+    Mot de passe :
+
+
+OUVRIR LE CODE
+
+  Ouvrir le dossier Brewly dans Android Studio Rabbit 1 (2026.2.1) ou plus
+  récent, avec l'API 37 installée dans le SDK Manager. Le fichier
+  google-services.json est déjà dans le dossier app : merci de ne pas le
+  publier. Les détails sont dans README.md.
