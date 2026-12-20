@@ -117,7 +117,7 @@ public class QueueAdapter extends ListAdapter<QueueItem, QueueAdapter.QueueHolde
 
                 @Override
                 public boolean areContentsTheSame(@NonNull QueueItem a, @NonNull QueueItem b) {
-                    return a.order.readStatus() == b.order.readStatus()
+                    return a.order.readStatus().equals(b.order.readStatus())
                             && a.checkPrice == b.checkPrice
                             && a.saving == b.saving;
                 }

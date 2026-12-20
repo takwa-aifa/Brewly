@@ -83,7 +83,7 @@ public class OrderAdapter extends ListAdapter<Order, OrderAdapter.OrderHolder> {
                 @Override
                 public boolean areContentsTheSame(@NonNull Order a, @NonNull Order b) {
                     // The security rules let nothing else change in an order
-                    return a.readStatus() == b.readStatus();
+                    return a.readStatus().equals(b.readStatus());
                 }
             };
 }
