@@ -16,8 +16,23 @@ import java.util.Map;
 /** Finds the bundled photo of a product. Shows its category icon when there is no photo. */
 public final class ProductImages {
 
-    /** Image key in Firestore to photo in res/drawable-nodpi. Empty until the photos are added. */
+    /** Image key in Firestore to photo in res/drawable-nodpi. */
     private static final Map<String, Integer> PHOTOS = new HashMap<>();
+
+    static {
+        PHOTOS.put("espresso", R.drawable.img_espresso);
+        PHOTOS.put("cappuccino", R.drawable.img_cappuccino);
+        PHOTOS.put("latte", R.drawable.img_latte);
+        PHOTOS.put("mocha", R.drawable.img_mocha);
+        PHOTOS.put("iced_latte", R.drawable.img_iced_latte);
+        PHOTOS.put("cold_brew", R.drawable.img_cold_brew);
+        PHOTOS.put("iced_mocha", R.drawable.img_iced_mocha);
+        PHOTOS.put("mint_tea", R.drawable.img_mint_tea);
+        PHOTOS.put("hot_chocolate", R.drawable.img_hot_chocolate);
+        PHOTOS.put("croissant", R.drawable.img_croissant);
+        PHOTOS.put("muffin", R.drawable.img_muffin);
+        PHOTOS.put("cheesecake", R.drawable.img_cheesecake);
+    }
 
     private ProductImages() {
     }

@@ -29,7 +29,7 @@
 
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
-                android:layout_height="220dp">
+                android:layout_height="264dp">
 
                 <ImageView
                     android:id="@+id/image"

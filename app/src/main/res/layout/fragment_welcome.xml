@@ -13,12 +13,18 @@
         android:orientation="vertical"
         android:padding="@dimen/space_l">
 
-        <ImageView
-            android:layout_width="160dp"
-            android:layout_height="160dp"
-            android:background="@drawable/bg_circle_espresso"
-            android:importantForAccessibility="no"
-            android:src="@drawable/ic_launcher_foreground" />
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="240dp">
+
+            <ImageView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:importantForAccessibility="no"
+                android:scaleType="centerCrop"
+                android:src="@drawable/img_latte" />
+
+        </com.google.android.material.card.MaterialCardView>
 
         <TextView
             android:layout_width="match_parent"
