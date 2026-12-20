@@ -1,8 +1,6 @@
-# Brewly
+# Brewly☕ 
 
 Brewly is a native Android app for ordering from a coffee shop. Customers choose and customise a drink, order it, and follow it live until it is ready. Baristas see the orders arrive and move them forward.
-
-Third-year Software Engineering project by Takwa Aifa.
 
 ![Home, menu, product, cart, order tracking and staff orders](docs/screenshots.jpg)
 
